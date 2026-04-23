@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico de Sustentabilidade | ArcelorMittal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="cabecalho-empresa">
+        <div class="logo-container">
+            <img src="logo_arcelormittal_cabecalho.png" alt="Logo ArcelorMittal" class="logo-institucional">
+        </div>
+    </header>
+
+    <div id="login-container">
+        <div class="card-login">
+            <h2>Acesso Colaborador</h2>
+            <p>Identifique-se para iniciar o diagnóstico.</p>
+            <input type="text" id="user-id" placeholder="Matrícula ou E-mail">
+            <button onclick="validarAcesso()" class="btn-quadrado btn-entrar">Entrar</button>
+            <p id="login-erro" style="color: #d32f2f; display: none; font-size: 0.8rem; margin-top: 10px;">
+                Por favor, insira uma credencial válida.
+            </p>
+        </div>
+    </div>
+
+    <main id="diagnostico-container" style="display: none;">
+        <div class="form-card">
+            <header id="titulo-diagnostico">
+                <h1>Portal da Sustentabilidade</h1>
+                <p>Pequenas mudanças, grandes transformações.</p>
+            </header>
+
+            <form id="form-sustentabilidade" onsubmit="event.preventDefault(); processarEnvioFormulario();">
+                <section id="perguntas-form">
+                    
+                    <div class="bloco-pergunta">
+                        <p class="enunciado">1. Desligo as luzes ao sair de um ambiente?</p>
+                        <div class="opcoes-form">
+                            <label><input type="radio" name="p1_res" value="1" required> Sim</label>
+                            <label><input type="radio" name="p1_res" value="0"> Não</label>
+                        </div>
+                    </div>
+
+                    <div class="bloco-pergunta">
+                        <p class="enunciado">2. Fecho a torneira ao ensaboar as mãos?</p>
+                        <div class="opcoes-form">
+                            <label><input type="radio" name="p2_res" value="1" required> Sim</label>
+                            <label><input type="radio" name="p2_res" value="0"> Não</label>
+                        </div>
+                    </div>
+
+                    <div class="bloco-pergunta">
+                        <p class="enunciado">3. Descarto pilhas e eletrônicos no lugar certo?</p>
+                        <div class="opcoes-form">
+                            <label><input type="radio" name="p3_res" value="1" required> Sim</label>
+                            <label><input type="radio" name="p3_res" value="0"> Não</label>
+                        </div>
+                    </div>
+
+                    <div class="bloco-pergunta">
+                        <p class="enunciado">4. Evito imprimir documentos desnecessários?</p>
+                        <div class="opcoes-form">
+                            <label><input type="radio" name="p4_res" value="1" required> Sim</label>
+                            <label><input type="radio" name="p4_res" value="0"> Não</label>
+                        </div>
+                    </div>
+
+                    <div class="bloco-pergunta">
+                        <p class="enunciado">5. Utilizou o ônibus empresarial para vir trabalhar?</p>
+                        <div class="opcoes-form">
+                            <label><input type="radio" name="p5_res" value="1" required> Sim</label>
+                            <label><input type="radio" name="p5_res" value="0"> Não</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-quadrado btn-enviar">Finalizar e Enviar</button>
+                </section>
+            </form>
+
+            <section id="area-resultado" style="display: none;">
+                <div id="resultado-final"></div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
